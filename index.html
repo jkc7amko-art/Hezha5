@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💍 هێژا ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ecf,#ffd6e7);
+overflow:hidden;
+text-align:center;
+height:100vh;
+}
+
+.container{
+padding:20px;
+margin-top:30px;
+}
+
+.bear{
+font-size:120px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+h1{
+color:white;
+margin-top:15px;
+line-height:1.8;
+font-size:28px;
+padding:15px;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+margin:15px;
+}
+
+.yes{
+background:#4CAF50;
+color:white;
+}
+
+.no{
+background:#ff4444;
+color:white;
+}
+
+#bigYes{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:120px;
+font-weight:bold;
+color:red;
+animation:pulse 1s infinite;
+z-index:9999;
+}
+
+@keyframes pulse{
+50%{
+transform:translate(-50%,-50%) scale(1.2);
+}
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-100px);
+}
+to{
+transform:translateY(110vh);
+}
+}
+
+#datePage{
+display:none;
+padding-top:80px;
+}
+
+input{
+padding:12px;
+font-size:20px;
+border-radius:10px;
+border:none;
+}
+
+.finishBtn{
+background:#ff4f93;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="mainPage" class="container">
+
+<div class="bear">
+🐻💖
+</div>
+
+<h1>
+
+💖 هێژا 💖
+
+<br>
+
+ژ ئەو ڕۆژا من تۆ دیتی،
+ژیانا من جوانتر لێ هات 🌹
+
+<br>
+
+هەر خەونەکا من دیتی،
+تۆ تێدا بووی ❤️
+
+<br><br>
+
+💍
+
+ئەرێ تۆ دێ هەڤژینیێ دگەل محمدێ خووو پێک ینی ؟ 🥹❤️
+
+</h1>
+
+<button class="yes" onclick="accept()">
+بەلێ ❤️
+</button>
+
+<button class="no" id="noBtn">
+نەخێر 😏
+</button>
+
+</div>
+
+<div id="bigYes">
+بەلێ ❤️❤️❤️
+</div>
+
+<div id="datePage">
+
+<h1>
+💍 ڕۆژا هه‌ڤژینیا مه‌ دیار بکە 💍
+</h1>
+
+<br>
+
+<input type="date" id="dateInput">
+
+<br><br>
+
+<button class="finishBtn" onclick="finish()">
+تۆمارکرن ❤️
+</button>
+
+</div>
+
+<script>
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+heart.style.animationDelay=
+Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+noBtn.style.position="absolute";
+
+noBtn.style.left=
+Math.random()*80+"vw";
+
+noBtn.style.top=
+Math.random()*80+"vh";
+
+});
+
+function accept(){
+
+document.getElementById("bigYes").style.display="block";
+
+setTimeout(()=>{
+
+document.getElementById("mainPage").style.display="none";
+
+document.getElementById("bigYes").style.display="none";
+
+document.getElementById("datePage").style.display="block";
+
+},3000);
+
+}
+
+function finish(){
+
+let date=
+document.getElementById("dateInput").value;
+
+if(date===""){
+
+alert("😒😒 زیکا روژەکێ ب هەبژێرە زنخێ ()  ❤️");
+
+return;
+
+}
+
+document.body.innerHTML=`
+
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+background:linear-gradient(135deg,#ff9ecf,#ffd6e7);
+text-align:center;
+">
+
+<h1 style="font-size:60px;">
+💍❤️
+</h1>
+
+<h2 style="
+color:white;
+font-size:30px;
+line-height:2;
+">
+
+هێژا ❤️
+
+سوپاس بۆ هندێ کو تە ئەز قبول کرم 🥹
+
+<br><br>
+
+دەتێ هه‌ڤژینیا مه‌:
+
+<br>
+
+${date}
+
+<br><br>
+
+هیڤیدارم هەمی ژیانا مە
+یا پر بیت ژ خۆشی و حەژێکرنێ 🌹
+
+<br><br>
+
+محمد ❤️
+
+</h2>
+
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
